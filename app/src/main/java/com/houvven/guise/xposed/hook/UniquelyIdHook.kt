@@ -107,7 +107,7 @@ class UniquelyIdHook : LoadPackageHandler {
                         ?.get(reader)
                 }.getOrNull() ?: return@beforeHookAllMethods
                 val pathField = runCatching {
-                    inField.javaClass.getDeclaredField("path")
+                    inField?.javaClass?.getDeclaredField("path")
                         ?.apply { isAccessible = true }
                         ?.get(inField) as? String
                 }.getOrNull() ?: return@beforeHookAllMethods
