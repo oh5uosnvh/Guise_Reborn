@@ -57,6 +57,7 @@ class ModuleConfigState private constructor(moduleConfig: ModuleConfig) {
     val passVideo = mutableStateOf(moduleConfig.passVideo)
     val passAudio = mutableStateOf(moduleConfig.passAudio)
     val passApplications = mutableStateOf(moduleConfig.passApplications)
+    val widevineSpoofEnabled = mutableStateOf(moduleConfig.widevineSpoofEnabled)
 
     internal fun clear() {
         stringStates.forEach { it.value = "" }
@@ -77,6 +78,7 @@ class ModuleConfigState private constructor(moduleConfig: ModuleConfig) {
         get() = listOf(
             randomOffset, makeWifiLocationFail, makeCellLocationFail,
             allowForceScreenshots, passContacts, passPhoto, passVideo, passAudio, passApplications,
+            widevineSpoofEnabled,
         )
 
     companion object {

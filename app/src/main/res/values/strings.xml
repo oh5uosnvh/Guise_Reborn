@@ -65,6 +65,8 @@
     <string name="id_imei" translatable="false">IMEI</string>
     <string name="id_imei_summary">Returned for every device slot; IMEI 1 and 2 are identical on dual-SIM devices</string>
     <string name="id_phone_num">Phone Number</string>
+    <string name="id_widevine_spoof">Widevine Device ID Spoof</string>
+    <string name="id_widevine_spoof_summary">Fakes the hardware MediaDrm deviceUniqueId. Each fresh app process gets a brand-new random hardware identity, defeating server-side device binding. For apps that still report \"this device is bound to another account\" after clearing app data.</string>
     <string name="id_ssaid" translatable="false">SSAID</string>
     <string name="gsm_lac" translatable="false">Lac</string>
     <string name="gsm_cid" translatable="false">Cid</string>

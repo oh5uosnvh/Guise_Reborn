@@ -51,6 +51,9 @@ data class ModuleConfig(
     var passVideo: Boolean = false,
     var passAudio: Boolean = false,
     var passApplications: Boolean = false,
+    // Spoof Widevine MediaDrm deviceUniqueId — defeats hardware-bound device binding
+    // used by apps that fingerprint devices via DRM (e.g. error 1046 in some VPN apps).
+    var widevineSpoofEnabled: Boolean = false,
 ) {
     val isEnable: Boolean get() = enabled
 

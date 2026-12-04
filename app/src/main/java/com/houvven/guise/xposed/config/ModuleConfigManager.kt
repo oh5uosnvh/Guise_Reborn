@@ -257,6 +257,7 @@ private constructor(
         passVideo = state.passVideo.value
         passAudio = state.passAudio.value
         passApplications = state.passApplications.value
+        widevineSpoofEnabled = state.widevineSpoofEnabled.value
     }
 
     companion object {

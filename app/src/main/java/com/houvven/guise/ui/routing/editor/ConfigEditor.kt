@@ -231,6 +231,13 @@ private fun ConfigEditorItems(state: ModuleConfigState, launch: () -> Unit) {
 
 
     Title(text = stringResource(R.string.title_unique_id))
+    // Widevine MediaDrm device ID spoof — the hardware-bound ID that bypasses
+    // Build-prop spoofing and causes "device already registered" errors in some apps.
+    ContainerSwitch(
+        state.widevineSpoofEnabled,
+        stringResource(R.string.id_widevine_spoof),
+        supportingText = stringResource(R.string.id_widevine_spoof_summary),
+    )
     RandomInputBox(
         state = state.imei,
         label = stringResource(R.string.id_imei),

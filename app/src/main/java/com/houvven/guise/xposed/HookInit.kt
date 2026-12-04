@@ -11,6 +11,7 @@ import com.houvven.guise.xposed.hook.BatteryHook
 import com.houvven.guise.xposed.hook.BuildConfigHook
 import com.houvven.guise.xposed.hook.DisplayDensityHook
 import com.houvven.guise.xposed.hook.LocalHook
+import com.houvven.guise.xposed.hook.MediaDrmHook
 import com.houvven.guise.xposed.hook.OsBuildHook
 import com.houvven.guise.xposed.hook.ScreenshotsHook
 import com.houvven.guise.xposed.hook.TimeZoneHook
@@ -93,6 +94,7 @@ class HookInit : XposedModule() {
             HookFeature.DISPLAY_DENSITY -> "DisplayDensity" to DisplayDensityHook()
             HookFeature.SCREENSHOTS -> "Screenshots" to ScreenshotsHook()
             HookFeature.UNIQUE_ID -> "UniqueId" to UniquelyIdHook()
+            HookFeature.MEDIA_DRM -> "MediaDrm" to MediaDrmHook()
             HookFeature.BLANK_PASS -> "BlankPass" to BlankPass()
             HookFeature.APPLICATION_LIST -> "ApplicationList" to ApplicationListPass()
             HookFeature.APP_VERSION -> "AppVersion" to BuildConfigHook()

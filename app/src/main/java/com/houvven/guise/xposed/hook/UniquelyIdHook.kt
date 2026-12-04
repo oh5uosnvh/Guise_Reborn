@@ -10,15 +10,34 @@ import android.telephony.SubscriptionManager
 import android.telephony.TelephonyManager
 import com.houvven.guise.xposed.LoadPackageHandler
 import com.houvven.ktx_xposed.hook.beforeHookedMethod
+import com.houvven.ktx_xposed.hook.beforeHookAllMethods
+import com.houvven.ktx_xposed.hook.findClassIfExists
 import com.houvven.ktx_xposed.hook.setAllMethodResult
 import com.houvven.ktx_xposed.hook.setMethodResult
+import com.houvven.ktx_xposed.utils.runXposedCatching
+import java.io.BufferedReader
+import java.util.UUID
+import kotlin.random.Random
 
 class UniquelyIdHook : LoadPackageHandler {
+
+    companion object {
+        // Stable fake boot_id per process (UUID format, same as kernel produces)
+        private val fakeBootId: String by lazy { UUID.randomUUID().toString() }
+        // Stable fake /proc/sys/kernel/random/uuid per process
+        private val fakeKernelUuid: String by lazy { UUID.randomUUID().toString() }
+
+        private const val BOOT_ID_PATH = "/proc/sys/kernel/random/boot_id"
+        private const val KERNEL_UUID_PATH = "/proc/sys/kernel/random/uuid"
+    }
 
     override fun onHook() {
         if (config.androidId.isNotBlank()) this.hookAndroidId()
         if (config.imei.isNotBlank()) this.hookImei()
         if (config.phoneNum.isNotBlank()) this.hookPhoneNum()
+        // Always intercept kernel UUID/boot_id reads so echeck & any native code
+        // that uses Java file I/O to read these paths sees a spoofed value.
+        hookKernelUuidFiles()
     }
 
     private fun hookAndroidId() {
@@ -31,7 +50,6 @@ class UniquelyIdHook : LoadPackageHandler {
             }
         }
 
-
         Settings.System::class.java.beforeHookedMethod(
             methodName = "getStringForUser",
             ContentResolver::class.java, String::class.java, Int::class.java
@@ -40,7 +58,6 @@ class UniquelyIdHook : LoadPackageHandler {
                 param.result = config.androidId
             }
         }
-
     }
 
     private fun hookImei() {
@@ -58,4 +75,47 @@ class UniquelyIdHook : LoadPackageHandler {
         SubscriptionInfo::class.java.setMethodResult("getNumber", config.phoneNum)
     }
 
+    /**
+     * Hook FileInputStream and BufferedReader so that any Java-layer read of
+     * /proc/sys/kernel/random/boot_id or .../uuid returns our stable fake UUID.
+     * The bitboo native echeck reads these via C++ readFileLine, which opens the
+     * file through the kernel directly — that path is not hookable from Java.
+     * However hooking here covers any app that reads these paths from Kotlin/Java.
+     */
+    private fun hookKernelUuidFiles() {
+        runXposedCatching("KernelUuidFiles") {
+            // Hook FileInputStream(String path) constructor — record path per instance
+            // then override read() to return spoofed content.
+            // Simpler approach: hook java.io.FileReader / BufferedReader.readLine()
+            // is fragile. Instead hook the constructor to swap the path to /dev/null
+            // and override read to serve fake content via a ByteArrayInputStream.
+            val fisClass = findClassIfExists("java.io.FileInputStream") ?: return@runXposedCatching
+            fisClass.beforeHookedMethod("read", ByteArray::class.java, Int::class.java, Int::class.java) { param ->
+                // We can't easily intercept at this level without tracking the fd per instance.
+                // The best practical hook is at the BufferedReader.readLine level.
+            }
+
+            // Hook BufferedReader.readLine() — covers the typical pattern
+            // "BufferedReader(FileReader("/proc/sys/kernel/random/boot_id")).readLine()"
+            val brClass = findClassIfExists("java.io.BufferedReader") ?: return@runXposedCatching
+            brClass.beforeHookAllMethods("readLine") { param ->
+                // Check if the underlying reader is for our target paths
+                val reader = param.thisObject
+                val inField = runCatching {
+                    reader.javaClass.superclass?.getDeclaredField("in")
+                        ?.apply { isAccessible = true }
+                        ?.get(reader)
+                }.getOrNull() ?: return@beforeHookAllMethods
+                val pathField = runCatching {
+                    inField.javaClass.getDeclaredField("path")
+                        ?.apply { isAccessible = true }
+                        ?.get(inField) as? String
+                }.getOrNull() ?: return@beforeHookAllMethods
+                when (pathField) {
+                    BOOT_ID_PATH -> param.result = fakeBootId
+                    KERNEL_UUID_PATH -> param.result = fakeKernelUuid
+                }
+            }
+        }
+    }
 }

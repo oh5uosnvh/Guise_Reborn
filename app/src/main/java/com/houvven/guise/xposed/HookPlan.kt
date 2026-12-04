@@ -20,6 +20,7 @@ internal enum class HookFeature {
     DISPLAY_DENSITY,
     SCREENSHOTS,
     UNIQUE_ID,
+    MEDIA_DRM,
     BLANK_PASS,
     APPLICATION_LIST,
     APP_VERSION,
@@ -69,6 +70,7 @@ internal fun ModuleConfig.activeHookFeatures(): List<HookFeature> = buildList {
     if (androidId.isNotBlank() || imei.isNotBlank() || phoneNum.isNotBlank()) {
         add(HookFeature.UNIQUE_ID)
     }
+    if (widevineSpoofEnabled) add(HookFeature.MEDIA_DRM)
     if (passAudio || passVideo || passPhoto || passContacts) add(HookFeature.BLANK_PASS)
     if (passApplications) add(HookFeature.APPLICATION_LIST)
     if (versionName.isNotBlank() || versionCode != -1) add(HookFeature.APP_VERSION)
