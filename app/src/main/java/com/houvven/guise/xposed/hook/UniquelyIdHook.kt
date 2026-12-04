@@ -100,7 +100,7 @@ class UniquelyIdHook : LoadPackageHandler {
             val brClass = findClassIfExists("java.io.BufferedReader") ?: return@runXposedCatching
             brClass.beforeHookAllMethods("readLine") { param ->
                 // Check if the underlying reader is for our target paths
-                val reader = param.thisObject
+                val reader = param.thisObject ?: return@beforeHookAllMethods
                 val inField = runCatching {
                     reader.javaClass.superclass?.getDeclaredField("in")
                         ?.apply { isAccessible = true }
