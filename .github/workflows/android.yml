@@ -28,9 +28,20 @@ jobs:
       - name: Build release APK
         run: ./gradlew :app:assembleRelease
 
-      - name: Upload release APK
+      - name: Sign APK
+        run: |
+          echo "${{ secrets.SIGNING_KEYSTORE }}" | base64 -d > /tmp/release.jks
+          $ANDROID_SDK_ROOT/build-tools/$(ls $ANDROID_SDK_ROOT/build-tools | sort -V | tail -1)/apksigner sign \
+            --ks /tmp/release.jks \
+            --ks-pass pass:${{ secrets.SIGNING_STORE_PASSWORD }} \
+            --ks-key-alias ${{ secrets.SIGNING_KEY_ALIAS }} \
+            --key-pass pass:${{ secrets.SIGNING_KEY_PASSWORD }} \
+            --out app/build/outputs/apk/release/app-release-signed.apk \
+            app/build/outputs/apk/release/app-release-unsigned.apk
+
+      - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: Guise-Reborn-release
-          path: app/build/outputs/apk/release/*.apk
-          retention-days: 7
+          name: Guise-Reborn-release-signed
+          path: app/build/outputs/apk/release/app-release-signed.apk
+          retention-days: 14
