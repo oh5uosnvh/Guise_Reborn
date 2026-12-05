@@ -48,6 +48,8 @@
     <string name="id_serial_number_summary">伪造 Build.SERIAL 和 ro.serialno / ro.boot.serialno。部分应用和 device_info_plus 插件会将设备序列号作为辅助硬件指纹上报。</string>
     <string name="id_widevine_spoof">Widevine 设备指纹伪装</string>
     <string name="id_widevine_spoof_summary">伪造 MediaDrm 硬件级设备唯一 ID（deviceUniqueId）。启用后每次重启应用进程都会获得全新随机硬件指纹，服务端设备绑定将失效。适用于清除数据后仍提示"该设备已绑定其他账号"的应用。</string>
+    <string name="id_auto_random">清空数据后自动随机身份</string>
+    <string name="id_auto_random_summary">每次清空该应用数据后首次启动，自动随机换一套设备身份（品牌/型号/IMEI/SSAID/序列号/MAC/Widevine），无需手动打开 Guise 点随机。</string>
     <string name="location_lng">经度</string>
     <string name="location_lat">纬度</string>
     <string name="location_offset">随机偏移</string>

@@ -7,6 +7,7 @@ import android.os.Looper
 import android.os.Process
 import android.util.Log
 import com.houvven.guise.BuildConfig
+import com.houvven.guise.xposed.AutoRandomizer
 import com.houvven.guise.xposed.hook.BatteryHook
 import com.houvven.guise.xposed.hook.BuildConfigHook
 import com.houvven.guise.xposed.hook.DisplayDensityHook
@@ -64,6 +65,11 @@ class HookInit : XposedModule() {
         }
         PackageConfig.doRefresh(param.packageName)
         if (!PackageConfig.current.isEnable) return
+
+        // Fresh-install auto randomization: when the target app's data was wiped
+        // (factory reset of the app), Guise re-rolls every identity field so the
+        // user never has to open Guise and press "randomize" manually.
+        AutoRandomizer.maybeRandomizeOnFreshStart(param.packageName)
 
         XposedLogger.initialize(::currentApplication)
         XposedLogger.d("Package ready")

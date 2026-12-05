@@ -231,6 +231,13 @@ private fun ConfigEditorItems(state: ModuleConfigState, launch: () -> Unit) {
 
 
     Title(text = stringResource(R.string.title_unique_id))
+    // Auto-randomize all identity fields when the app's data is cleared.
+    // No manual "randomize + save" needed — just clear data and open the app.
+    ContainerSwitch(
+        state.autoRandomOnFreshInstall,
+        stringResource(R.string.id_auto_random),
+        supportingText = stringResource(R.string.id_auto_random_summary),
+    )
     // Widevine MediaDrm device ID spoof — the hardware-bound ID that bypasses
     // Build-prop spoofing and causes "device already registered" errors in some apps.
     ContainerSwitch(

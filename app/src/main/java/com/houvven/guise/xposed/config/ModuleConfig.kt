@@ -57,6 +57,10 @@ data class ModuleConfig(
     // Spoof Build.SERIAL / ro.serialno / ro.boot.serialno — the hardware serial number
     // exposed by device_info_plus and read by some apps as a secondary device fingerprint.
     var serialNumber: String = "",
+    // When true: on every fresh app-data wipe (clear data / reinstall), Guise
+    // automatically generates a brand-new device identity before any hook runs.
+    // The user never needs to open Guise and tap "random" again.
+    var autoRandomOnFreshInstall: Boolean = false,
 ) {
     val isEnable: Boolean get() = enabled
 

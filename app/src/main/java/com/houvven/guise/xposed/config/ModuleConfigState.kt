@@ -58,6 +58,7 @@ class ModuleConfigState private constructor(moduleConfig: ModuleConfig) {
     val passAudio = mutableStateOf(moduleConfig.passAudio)
     val passApplications = mutableStateOf(moduleConfig.passApplications)
     val widevineSpoofEnabled = mutableStateOf(moduleConfig.widevineSpoofEnabled)
+    val autoRandomOnFreshInstall = mutableStateOf(moduleConfig.autoRandomOnFreshInstall)
     val serialNumber = mutableStateOf(moduleConfig.serialNumber)
 
     internal fun clear() {
@@ -79,7 +80,7 @@ class ModuleConfigState private constructor(moduleConfig: ModuleConfig) {
         get() = listOf(
             randomOffset, makeWifiLocationFail, makeCellLocationFail,
             allowForceScreenshots, passContacts, passPhoto, passVideo, passAudio, passApplications,
-            widevineSpoofEnabled,
+            widevineSpoofEnabled, autoRandomOnFreshInstall,
         )
 
     companion object {
