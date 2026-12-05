@@ -3,6 +3,7 @@
 package com.houvven.guise.xposed.hook
 
 import android.content.ContentResolver
+import android.os.Build
 import android.provider.Settings
 import android.provider.Settings.Secure
 import android.telephony.SubscriptionInfo
@@ -14,10 +15,10 @@ import com.houvven.ktx_xposed.hook.beforeHookAllMethods
 import com.houvven.ktx_xposed.hook.findClassIfExists
 import com.houvven.ktx_xposed.hook.setAllMethodResult
 import com.houvven.ktx_xposed.hook.setMethodResult
+import com.houvven.ktx_xposed.hook.setStaticField
 import com.houvven.ktx_xposed.utils.runXposedCatching
 import java.io.BufferedReader
 import java.util.UUID
-import kotlin.random.Random
 
 class UniquelyIdHook : LoadPackageHandler {
 
@@ -35,9 +36,29 @@ class UniquelyIdHook : LoadPackageHandler {
         if (config.androidId.isNotBlank()) this.hookAndroidId()
         if (config.imei.isNotBlank()) this.hookImei()
         if (config.phoneNum.isNotBlank()) this.hookPhoneNum()
+        if (config.serialNumber.isNotBlank()) this.hookSerialNumber()
         // Always intercept kernel UUID/boot_id reads so echeck & any native code
         // that uses Java file I/O to read these paths sees a spoofed value.
         hookKernelUuidFiles()
+    }
+
+    /**
+     * Spoof the hardware serial number.
+     * Build.SERIAL is deprecated and returns "unknown" without READ_PHONE_STATE,
+     * but Build.getSerial() is the runtime-checked API used by device_info_plus.
+     * Also set the static field and the backing system properties so all paths
+     * that read serial return the same value.
+     */
+    private fun hookSerialNumber() {
+        runXposedCatching("SerialNumber") {
+            val serial = config.serialNumber
+            // Static field (deprecated but still read by some code)
+            Build::class.java.setStaticField("SERIAL", serial)
+            // Runtime accessor (requires READ_PHONE_STATE on API 26+)
+            Build::class.java.beforeHookAllMethods("getSerial") { param ->
+                param.result = serial
+            }
+        }
     }
 
     private fun hookAndroidId() {

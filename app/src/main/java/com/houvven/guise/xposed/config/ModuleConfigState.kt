@@ -58,6 +58,7 @@ class ModuleConfigState private constructor(moduleConfig: ModuleConfig) {
     val passAudio = mutableStateOf(moduleConfig.passAudio)
     val passApplications = mutableStateOf(moduleConfig.passApplications)
     val widevineSpoofEnabled = mutableStateOf(moduleConfig.widevineSpoofEnabled)
+    val serialNumber = mutableStateOf(moduleConfig.serialNumber)
 
     internal fun clear() {
         stringStates.forEach { it.value = "" }
@@ -70,7 +71,7 @@ class ModuleConfigState private constructor(moduleConfig: ModuleConfig) {
             androidVersion, sdkInt, densityDpi,
             fingerPrint,
             networkType, wifiSSID, wifiBSSID, wifiMacAddress, simOperator, simOperatorName,
-            simCountry, imei, phoneNum, androidId, lac, cid, longitude, latitude,
+            simCountry, imei, phoneNum, androidId, serialNumber, lac, cid, longitude, latitude,
             randomOffsetMeters, versionCode, versionName, batteryLevel, language, timeZone,
         )
 

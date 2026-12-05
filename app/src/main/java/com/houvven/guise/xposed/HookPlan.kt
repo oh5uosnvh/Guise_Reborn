@@ -61,13 +61,14 @@ internal fun ModuleConfig.activeHookFeatures(): List<HookFeature> = buildList {
         buildId.isNotBlank() ||
         fingerPrint.isNotBlank() ||
         androidVersion.isNotBlank() ||
+        serialNumber.isNotBlank() ||
         sdkInt != -1
     ) {
         add(HookFeature.OS_BUILD)
     }
     if (densityDpi != -1) add(HookFeature.DISPLAY_DENSITY)
     if (screenshotsFlag != HooksValue.SCREENSHOTS_UNHOOK) add(HookFeature.SCREENSHOTS)
-    if (androidId.isNotBlank() || imei.isNotBlank() || phoneNum.isNotBlank()) {
+    if (androidId.isNotBlank() || imei.isNotBlank() || phoneNum.isNotBlank() || serialNumber.isNotBlank()) {
         add(HookFeature.UNIQUE_ID)
     }
     if (widevineSpoofEnabled) add(HookFeature.MEDIA_DRM)

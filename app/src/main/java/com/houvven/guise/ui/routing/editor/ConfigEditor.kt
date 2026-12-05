@@ -250,6 +250,9 @@ private fun ConfigEditorItems(state: ModuleConfigState, launch: () -> Unit) {
     RandomInputBox(state.androidId, stringResource(R.string.id_ssaid)) {
         Randoms.randomAndroidId()
     }
+    RandomInputBox(state.serialNumber, stringResource(R.string.id_serial_number)) {
+        Randoms.randomSerialNumber()
+    }
 
 
     Title(text = stringResource(R.string.title_cell_location))

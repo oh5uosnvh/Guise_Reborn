@@ -68,6 +68,8 @@
     <string name="id_widevine_spoof">Widevine Device ID Spoof</string>
     <string name="id_widevine_spoof_summary">Fakes the hardware MediaDrm deviceUniqueId. Each fresh app process gets a brand-new random hardware identity, defeating server-side device binding. For apps that still report \"this device is bound to another account\" after clearing app data.</string>
     <string name="id_ssaid" translatable="false">SSAID</string>
+    <string name="id_serial_number">Serial Number</string>
+    <string name="id_serial_number_summary">Fakes Build.SERIAL and ro.serialno / ro.boot.serialno. Some apps and device_info_plus read this as a secondary hardware fingerprint alongside the DRM device ID.</string>
     <string name="gsm_lac" translatable="false">Lac</string>
     <string name="gsm_cid" translatable="false">Cid</string>
     <string name="location_lng">Longitude</string>

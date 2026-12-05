@@ -131,6 +131,16 @@ object Randoms {
         return (10 - sum % 10) % 10
     }
 
+    /**
+     * Generate a plausible Android device serial number.
+     * Format matches common OEM patterns: 8-16 uppercase alphanumeric chars.
+     */
+    fun randomSerialNumber(): String {
+        val chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+        val length = listOf(8, 10, 12, 16).random()
+        return buildString(length) { repeat(length) { append(chars.random()) } }
+    }
+
     private fun String.fingerprintPart(fallback: String): String =
         trim().takeIf(String::isNotEmpty)
             ?.replace(Regex("[\\s/:]+"), "_")

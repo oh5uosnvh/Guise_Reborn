@@ -32,6 +32,26 @@ class OsBuildHook : LoadPackageHandler {
                 }
             }
 
+            // Build.SERIAL — hardware serial number exposed to Java layer.
+            // Android 8+ returns "unknown" without READ_PHONE_STATE, but some ROMs
+            // still expose the real value. Apps can also read it via SystemProperties
+            // "ro.serialno" or "ro.boot.serialno". Spoof all three paths together.
+            if (serialNumber.isNotBlank()) {
+                @Suppress("DEPRECATION")
+                Build::class.java.setStaticField("SERIAL", serialNumber)
+                fakedProps["ro.serialno"] = serialNumber
+                fakedProps["ro.boot.serialno"] = serialNumber
+            }
+
+            // ro.arch — CPU architecture string read by some apps alongside Build.HARDWARE.
+            // Spoof via SystemProperties only (no matching Build field).
+            if (hardware.isNotBlank()) {
+                // Infer arch from hardware name: arm64 devices have "arm64" in ro.arch.
+                // Default to "aarch64" when a hardware value is set; real value is never
+                // meaningful for device-binding, just for profile consistency.
+                fakedProps["ro.arch"] = "aarch64"
+            }
+
             if (androidVersion.isNotBlank()) {
                 Build.VERSION::class.java.setStaticField("RELEASE", androidVersion)
                 fakedProps["ro.build.version.release"] = androidVersion

@@ -54,6 +54,9 @@ data class ModuleConfig(
     // Spoof Widevine MediaDrm deviceUniqueId — defeats hardware-bound device binding
     // used by apps that fingerprint devices via DRM (e.g. error 1046 in some VPN apps).
     var widevineSpoofEnabled: Boolean = false,
+    // Spoof Build.SERIAL / ro.serialno / ro.boot.serialno — the hardware serial number
+    // exposed by device_info_plus and read by some apps as a secondary device fingerprint.
+    var serialNumber: String = "",
 ) {
     val isEnable: Boolean get() = enabled
 
