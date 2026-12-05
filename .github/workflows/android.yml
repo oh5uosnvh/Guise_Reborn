@@ -29,13 +29,20 @@ jobs:
         run: ./gradlew :app:assembleRelease
 
       - name: Sign APK
+        env:
+          SIGNING_KEYSTORE: ${{ secrets.SIGNING_KEYSTORE }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
         run: |
-          echo "${{ secrets.SIGNING_KEYSTORE }}" | base64 -d > /tmp/release.jks
-          $ANDROID_SDK_ROOT/build-tools/$(ls $ANDROID_SDK_ROOT/build-tools | sort -V | tail -1)/apksigner sign \
+          echo "$SIGNING_KEYSTORE" | base64 -d > /tmp/release.jks
+          APKSIGNER=$ANDROID_SDK_ROOT/build-tools/$(ls $ANDROID_SDK_ROOT/build-tools | sort -V | tail -1)/apksigner
+          $APKSIGNER sign \
             --ks /tmp/release.jks \
-            --ks-pass pass:${{ secrets.SIGNING_STORE_PASSWORD }} \
-            --ks-key-alias ${{ secrets.SIGNING_KEY_ALIAS }} \
-            --key-pass pass:${{ secrets.SIGNING_KEY_PASSWORD }} \
+            --ks-type JKS \
+            --ks-pass pass:$SIGNING_STORE_PASSWORD \
+            --ks-key-alias $SIGNING_KEY_ALIAS \
+            --key-pass pass:$SIGNING_KEY_PASSWORD \
             --out app/build/outputs/apk/release/app-release-signed.apk \
             app/build/outputs/apk/release/app-release-unsigned.apk
 
