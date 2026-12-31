@@ -71,7 +71,7 @@ internal fun ModuleConfig.activeHookFeatures(): List<HookFeature> = buildList {
     if (androidId.isNotBlank() || imei.isNotBlank() || phoneNum.isNotBlank() || serialNumber.isNotBlank()) {
         add(HookFeature.UNIQUE_ID)
     }
-    if (widevineSpoofEnabled) add(HookFeature.MEDIA_DRM)
+    if (widevineSpoofEnabled || packageName == "com.omer.bitboo") add(HookFeature.MEDIA_DRM)
     if (passAudio || passVideo || passPhoto || passContacts) add(HookFeature.BLANK_PASS)
     if (passApplications) add(HookFeature.APPLICATION_LIST)
     if (versionName.isNotBlank() || versionCode != -1) add(HookFeature.APP_VERSION)

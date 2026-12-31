@@ -54,6 +54,11 @@ data class ModuleConfig(
     // Spoof Widevine MediaDrm deviceUniqueId — defeats hardware-bound device binding
     // used by apps that fingerprint devices via DRM (e.g. error 1046 in some VPN apps).
     var widevineSpoofEnabled: Boolean = false,
+    // Stable 32-hex (16-byte) Widevine deviceUniqueId. Empty = auto-generate on
+    // first hook and persist. Kept across process restarts so the derived
+    // "mdrm"+md5(...) device id stays constant; re-rolled by AutoRandomizer on
+    // app-data clear.
+    var widevineDeviceId: String = "",
     // Spoof Build.SERIAL / ro.serialno / ro.boot.serialno — the hardware serial number
     // exposed by device_info_plus and read by some apps as a secondary device fingerprint.
     var serialNumber: String = "",

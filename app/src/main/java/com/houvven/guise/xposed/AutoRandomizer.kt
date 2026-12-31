@@ -88,6 +88,7 @@ internal object AutoRandomizer {
         config.serialNumber = Randoms.randomSerialNumber()
         config.wifiMacAddress = Randoms.randomMacAddress()
         config.widevineSpoofEnabled = true
+        config.widevineDeviceId = Randoms.randomWidevineDeviceId()
         config.batteryLevel  = (40..95).random()
 
         // Persist through the remote preferences — the same store that
