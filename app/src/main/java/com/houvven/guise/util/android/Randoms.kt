@@ -141,6 +141,11 @@ object Randoms {
         return buildString(length) { repeat(length) { append(chars.random()) } }
     }
 
+    /** Widevine deviceUniqueId: 16 random bytes as 32 lower-case hex chars. */
+    fun randomWidevineDeviceId(): String = buildString(32) {
+        repeat(32) { append(HEX.random()) }
+    }
+
     private fun String.fingerprintPart(fallback: String): String =
         trim().takeIf(String::isNotEmpty)
             ?.replace(Regex("[\\s/:]+"), "_")
